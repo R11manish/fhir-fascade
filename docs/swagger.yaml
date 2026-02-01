@@ -1,0 +1,2160 @@
+basePath: /
+definitions:
+  fhir.Address:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      district:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      line:
+        items:
+          type: string
+        type: array
+      period:
+        $ref: '#/definitions/fhir.Period'
+      postalCode:
+        type: string
+      state:
+        type: string
+      text:
+        type: string
+      type:
+        $ref: '#/definitions/fhir.AddressType'
+      use:
+        $ref: '#/definitions/fhir.AddressUse'
+    type: object
+  fhir.AddressType:
+    enum:
+    - 0
+    - 1
+    - 2
+    type: integer
+    x-enum-varnames:
+    - AddressTypePostal
+    - AddressTypePhysical
+    - AddressTypeBoth
+  fhir.AddressUse:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    type: integer
+    x-enum-varnames:
+    - AddressUseHome
+    - AddressUseWork
+    - AddressUseTemp
+    - AddressUseOld
+    - AddressUseBilling
+  fhir.AdministrativeGender:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - AdministrativeGenderMale
+    - AdministrativeGenderFemale
+    - AdministrativeGenderOther
+    - AdministrativeGenderUnknown
+  fhir.Age:
+    properties:
+      code:
+        type: string
+      comparator:
+        $ref: '#/definitions/fhir.QuantityComparator'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      system:
+        type: string
+      unit:
+        type: string
+      value:
+        type: string
+    type: object
+  fhir.Annotation:
+    properties:
+      authorReference:
+        $ref: '#/definitions/fhir.Reference'
+      authorString:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      text:
+        type: string
+      time:
+        type: string
+    type: object
+  fhir.Attachment:
+    properties:
+      contentType:
+        type: string
+      creation:
+        type: string
+      data:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      hash:
+        type: string
+      id:
+        type: string
+      language:
+        type: string
+      size:
+        type: integer
+      title:
+        type: string
+      url:
+        type: string
+    type: object
+  fhir.Bundle:
+    properties:
+      entry:
+        items:
+          $ref: '#/definitions/fhir.BundleEntry'
+        type: array
+      id:
+        type: string
+      identifier:
+        $ref: '#/definitions/fhir.Identifier'
+      implicitRules:
+        type: string
+      language:
+        type: string
+      link:
+        items:
+          $ref: '#/definitions/fhir.BundleLink'
+        type: array
+      meta:
+        $ref: '#/definitions/fhir.Meta'
+      signature:
+        $ref: '#/definitions/fhir.Signature'
+      timestamp:
+        type: string
+      total:
+        type: integer
+      type:
+        $ref: '#/definitions/fhir.BundleType'
+    type: object
+  fhir.BundleEntry:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      fullUrl:
+        type: string
+      id:
+        type: string
+      link:
+        items:
+          $ref: '#/definitions/fhir.BundleLink'
+        type: array
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      request:
+        $ref: '#/definitions/fhir.BundleEntryRequest'
+      resource:
+        items:
+          type: integer
+        type: array
+      response:
+        $ref: '#/definitions/fhir.BundleEntryResponse'
+      search:
+        $ref: '#/definitions/fhir.BundleEntrySearch'
+    type: object
+  fhir.BundleEntryRequest:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      ifMatch:
+        type: string
+      ifModifiedSince:
+        type: string
+      ifNoneExist:
+        type: string
+      ifNoneMatch:
+        type: string
+      method:
+        $ref: '#/definitions/fhir.HTTPVerb'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      url:
+        type: string
+    type: object
+  fhir.BundleEntryResponse:
+    properties:
+      etag:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      lastModified:
+        type: string
+      location:
+        type: string
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      outcome:
+        items:
+          type: integer
+        type: array
+      status:
+        type: string
+    type: object
+  fhir.BundleEntrySearch:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      mode:
+        $ref: '#/definitions/fhir.SearchEntryMode'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      score:
+        type: string
+    type: object
+  fhir.BundleLink:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      relation:
+        type: string
+      url:
+        type: string
+    type: object
+  fhir.BundleType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    type: integer
+    x-enum-varnames:
+    - BundleTypeDocument
+    - BundleTypeMessage
+    - BundleTypeTransaction
+    - BundleTypeTransactionResponse
+    - BundleTypeBatch
+    - BundleTypeBatchResponse
+    - BundleTypeHistory
+    - BundleTypeSearchset
+    - BundleTypeCollection
+  fhir.CodeableConcept:
+    properties:
+      coding:
+        items:
+          $ref: '#/definitions/fhir.Coding'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      text:
+        type: string
+    type: object
+  fhir.Coding:
+    properties:
+      code:
+        type: string
+      display:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      system:
+        type: string
+      userSelected:
+        type: boolean
+      version:
+        type: string
+    type: object
+  fhir.ContactDetail:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      telecom:
+        items:
+          $ref: '#/definitions/fhir.ContactPoint'
+        type: array
+    type: object
+  fhir.ContactPoint:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      period:
+        $ref: '#/definitions/fhir.Period'
+      rank:
+        type: integer
+      system:
+        $ref: '#/definitions/fhir.ContactPointSystem'
+      use:
+        $ref: '#/definitions/fhir.ContactPointUse'
+      value:
+        type: string
+    type: object
+  fhir.ContactPointSystem:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    type: integer
+    x-enum-varnames:
+    - ContactPointSystemPhone
+    - ContactPointSystemFax
+    - ContactPointSystemEmail
+    - ContactPointSystemPager
+    - ContactPointSystemUrl
+    - ContactPointSystemSms
+    - ContactPointSystemOther
+  fhir.ContactPointUse:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    type: integer
+    x-enum-varnames:
+    - ContactPointUseHome
+    - ContactPointUseWork
+    - ContactPointUseTemp
+    - ContactPointUseOld
+    - ContactPointUseMobile
+  fhir.Contributor:
+    properties:
+      contact:
+        items:
+          $ref: '#/definitions/fhir.ContactDetail'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      type:
+        $ref: '#/definitions/fhir.ContributorType'
+    type: object
+  fhir.ContributorType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - ContributorTypeAuthor
+    - ContributorTypeEditor
+    - ContributorTypeReviewer
+    - ContributorTypeEndorser
+  fhir.Count:
+    properties:
+      code:
+        type: string
+      comparator:
+        $ref: '#/definitions/fhir.QuantityComparator'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      system:
+        type: string
+      unit:
+        type: string
+      value:
+        type: string
+    type: object
+  fhir.DataRequirement:
+    properties:
+      codeFilter:
+        items:
+          $ref: '#/definitions/fhir.DataRequirementCodeFilter'
+        type: array
+      dateFilter:
+        items:
+          $ref: '#/definitions/fhir.DataRequirementDateFilter'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      limit:
+        type: integer
+      mustSupport:
+        items:
+          type: string
+        type: array
+      profile:
+        items:
+          type: string
+        type: array
+      sort:
+        items:
+          $ref: '#/definitions/fhir.DataRequirementSort'
+        type: array
+      subjectCodeableConcept:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      subjectReference:
+        $ref: '#/definitions/fhir.Reference'
+      type:
+        type: string
+    type: object
+  fhir.DataRequirementCodeFilter:
+    properties:
+      code:
+        items:
+          $ref: '#/definitions/fhir.Coding'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      path:
+        type: string
+      searchParam:
+        type: string
+      valueSet:
+        type: string
+    type: object
+  fhir.DataRequirementDateFilter:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      path:
+        type: string
+      searchParam:
+        type: string
+      valueDateTime:
+        type: string
+      valueDuration:
+        $ref: '#/definitions/fhir.Duration'
+      valuePeriod:
+        $ref: '#/definitions/fhir.Period'
+    type: object
+  fhir.DataRequirementSort:
+    properties:
+      direction:
+        $ref: '#/definitions/fhir.SortDirection'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      path:
+        type: string
+    type: object
+  fhir.DaysOfWeek:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    type: integer
+    x-enum-varnames:
+    - DaysOfWeekMon
+    - DaysOfWeekTue
+    - DaysOfWeekWed
+    - DaysOfWeekThu
+    - DaysOfWeekFri
+    - DaysOfWeekSat
+    - DaysOfWeekSun
+  fhir.Distance:
+    properties:
+      code:
+        type: string
+      comparator:
+        $ref: '#/definitions/fhir.QuantityComparator'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      system:
+        type: string
+      unit:
+        type: string
+      value:
+        type: string
+    type: object
+  fhir.Dosage:
+    properties:
+      additionalInstruction:
+        items:
+          $ref: '#/definitions/fhir.CodeableConcept'
+        type: array
+      asNeededBoolean:
+        type: boolean
+      asNeededCodeableConcept:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      doseAndRate:
+        items:
+          $ref: '#/definitions/fhir.DosageDoseAndRate'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      maxDosePerAdministration:
+        $ref: '#/definitions/fhir.Quantity'
+      maxDosePerLifetime:
+        $ref: '#/definitions/fhir.Quantity'
+      maxDosePerPeriod:
+        $ref: '#/definitions/fhir.Ratio'
+      method:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      patientInstruction:
+        type: string
+      route:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      sequence:
+        type: integer
+      site:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      text:
+        type: string
+      timing:
+        $ref: '#/definitions/fhir.Timing'
+    type: object
+  fhir.DosageDoseAndRate:
+    properties:
+      doseQuantity:
+        $ref: '#/definitions/fhir.Quantity'
+      doseRange:
+        $ref: '#/definitions/fhir.Range'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      rateQuantity:
+        $ref: '#/definitions/fhir.Quantity'
+      rateRange:
+        $ref: '#/definitions/fhir.Range'
+      rateRatio:
+        $ref: '#/definitions/fhir.Ratio'
+      type:
+        $ref: '#/definitions/fhir.CodeableConcept'
+    type: object
+  fhir.Duration:
+    properties:
+      code:
+        type: string
+      comparator:
+        $ref: '#/definitions/fhir.QuantityComparator'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      system:
+        type: string
+      unit:
+        type: string
+      value:
+        type: string
+    type: object
+  fhir.Expression:
+    properties:
+      description:
+        type: string
+      expression:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      language:
+        type: string
+      name:
+        type: string
+      reference:
+        type: string
+    type: object
+  fhir.Extension:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      url:
+        type: string
+      valueAddress:
+        $ref: '#/definitions/fhir.Address'
+      valueAge:
+        $ref: '#/definitions/fhir.Age'
+      valueAnnotation:
+        $ref: '#/definitions/fhir.Annotation'
+      valueAttachment:
+        $ref: '#/definitions/fhir.Attachment'
+      valueBase64Binary:
+        type: string
+      valueBoolean:
+        type: boolean
+      valueCanonical:
+        type: string
+      valueCode:
+        type: string
+      valueCodeableConcept:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      valueCoding:
+        $ref: '#/definitions/fhir.Coding'
+      valueContactDetail:
+        $ref: '#/definitions/fhir.ContactDetail'
+      valueContactPoint:
+        $ref: '#/definitions/fhir.ContactPoint'
+      valueContributor:
+        $ref: '#/definitions/fhir.Contributor'
+      valueCount:
+        $ref: '#/definitions/fhir.Count'
+      valueDataRequirement:
+        $ref: '#/definitions/fhir.DataRequirement'
+      valueDate:
+        type: string
+      valueDateTime:
+        type: string
+      valueDecimal:
+        type: string
+      valueDistance:
+        $ref: '#/definitions/fhir.Distance'
+      valueDosage:
+        $ref: '#/definitions/fhir.Dosage'
+      valueDuration:
+        $ref: '#/definitions/fhir.Duration'
+      valueExpression:
+        $ref: '#/definitions/fhir.Expression'
+      valueHumanName:
+        $ref: '#/definitions/fhir.HumanName'
+      valueId:
+        type: string
+      valueIdentifier:
+        $ref: '#/definitions/fhir.Identifier'
+      valueInstant:
+        type: string
+      valueInteger:
+        type: integer
+      valueMarkdown:
+        type: string
+      valueMeta:
+        $ref: '#/definitions/fhir.Meta'
+      valueMoney:
+        $ref: '#/definitions/fhir.Money'
+      valueOid:
+        type: string
+      valueParameterDefinition:
+        $ref: '#/definitions/fhir.ParameterDefinition'
+      valuePeriod:
+        $ref: '#/definitions/fhir.Period'
+      valuePositiveInt:
+        type: integer
+      valueQuantity:
+        $ref: '#/definitions/fhir.Quantity'
+      valueRange:
+        $ref: '#/definitions/fhir.Range'
+      valueRatio:
+        $ref: '#/definitions/fhir.Ratio'
+      valueReference:
+        $ref: '#/definitions/fhir.Reference'
+      valueRelatedArtifact:
+        $ref: '#/definitions/fhir.RelatedArtifact'
+      valueSampledData:
+        $ref: '#/definitions/fhir.SampledData'
+      valueSignature:
+        $ref: '#/definitions/fhir.Signature'
+      valueString:
+        type: string
+      valueTime:
+        type: string
+      valueTiming:
+        $ref: '#/definitions/fhir.Timing'
+      valueTriggerDefinition:
+        $ref: '#/definitions/fhir.TriggerDefinition'
+      valueUnsignedInt:
+        type: integer
+      valueUri:
+        type: string
+      valueUrl:
+        type: string
+      valueUsageContext:
+        $ref: '#/definitions/fhir.UsageContext'
+      valueUuid:
+        type: string
+    type: object
+  fhir.HTTPVerb:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    type: integer
+    x-enum-varnames:
+    - HTTPVerbGET
+    - HTTPVerbHEAD
+    - HTTPVerbPOST
+    - HTTPVerbPUT
+    - HTTPVerbDELETE
+    - HTTPVerbPATCH
+  fhir.HumanName:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      family:
+        type: string
+      given:
+        items:
+          type: string
+        type: array
+      id:
+        type: string
+      period:
+        $ref: '#/definitions/fhir.Period'
+      prefix:
+        items:
+          type: string
+        type: array
+      suffix:
+        items:
+          type: string
+        type: array
+      text:
+        type: string
+      use:
+        $ref: '#/definitions/fhir.NameUse'
+    type: object
+  fhir.Identifier:
+    properties:
+      assigner:
+        $ref: '#/definitions/fhir.Reference'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      period:
+        $ref: '#/definitions/fhir.Period'
+      system:
+        type: string
+      type:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      use:
+        $ref: '#/definitions/fhir.IdentifierUse'
+      value:
+        type: string
+    type: object
+  fhir.IdentifierUse:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    type: integer
+    x-enum-varnames:
+    - IdentifierUseUsual
+    - IdentifierUseOfficial
+    - IdentifierUseTemp
+    - IdentifierUseSecondary
+    - IdentifierUseOld
+  fhir.IssueSeverity:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - IssueSeverityFatal
+    - IssueSeverityError
+    - IssueSeverityWarning
+    - IssueSeverityInformation
+  fhir.IssueType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    type: integer
+    x-enum-varnames:
+    - IssueTypeInvalid
+    - IssueTypeStructure
+    - IssueTypeRequired
+    - IssueTypeValue
+    - IssueTypeInvariant
+    - IssueTypeSecurity
+    - IssueTypeLogin
+    - IssueTypeUnknown
+    - IssueTypeExpired
+    - IssueTypeForbidden
+    - IssueTypeSuppressed
+    - IssueTypeProcessing
+    - IssueTypeNotSupported
+    - IssueTypeDuplicate
+    - IssueTypeMultipleMatches
+    - IssueTypeNotFound
+    - IssueTypeDeleted
+    - IssueTypeTooLong
+    - IssueTypeCodeInvalid
+    - IssueTypeExtension
+    - IssueTypeTooCostly
+    - IssueTypeBusinessRule
+    - IssueTypeConflict
+    - IssueTypeTransient
+    - IssueTypeLockError
+    - IssueTypeNoStore
+    - IssueTypeException
+    - IssueTypeTimeout
+    - IssueTypeIncomplete
+    - IssueTypeThrottled
+    - IssueTypeInformational
+  fhir.LinkType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - LinkTypeReplacedBy
+    - LinkTypeReplaces
+    - LinkTypeRefer
+    - LinkTypeSeealso
+  fhir.Meta:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      lastUpdated:
+        type: string
+      profile:
+        items:
+          type: string
+        type: array
+      security:
+        items:
+          $ref: '#/definitions/fhir.Coding'
+        type: array
+      source:
+        type: string
+      tag:
+        items:
+          $ref: '#/definitions/fhir.Coding'
+        type: array
+      versionId:
+        type: string
+    type: object
+  fhir.Money:
+    properties:
+      currency:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      value:
+        type: string
+    type: object
+  fhir.NameUse:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    type: integer
+    x-enum-varnames:
+    - NameUseUsual
+    - NameUseOfficial
+    - NameUseTemp
+    - NameUseNickname
+    - NameUseAnonymous
+    - NameUseOld
+    - NameUseMaiden
+  fhir.Narrative:
+    properties:
+      div:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      status:
+        $ref: '#/definitions/fhir.NarrativeStatus'
+    type: object
+  fhir.NarrativeStatus:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - NarrativeStatusGenerated
+    - NarrativeStatusExtensions
+    - NarrativeStatusAdditional
+    - NarrativeStatusEmpty
+  fhir.Observation:
+    properties:
+      basedOn:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      bodySite:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      category:
+        items:
+          $ref: '#/definitions/fhir.CodeableConcept'
+        type: array
+      code:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      component:
+        items:
+          $ref: '#/definitions/fhir.ObservationComponent'
+        type: array
+      dataAbsentReason:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      derivedFrom:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      device:
+        $ref: '#/definitions/fhir.Reference'
+      effectiveDateTime:
+        type: string
+      effectiveInstant:
+        type: string
+      effectivePeriod:
+        $ref: '#/definitions/fhir.Period'
+      effectiveTiming:
+        $ref: '#/definitions/fhir.Timing'
+      encounter:
+        $ref: '#/definitions/fhir.Reference'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      focus:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      hasMember:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      id:
+        type: string
+      identifier:
+        items:
+          $ref: '#/definitions/fhir.Identifier'
+        type: array
+      implicitRules:
+        type: string
+      interpretation:
+        items:
+          $ref: '#/definitions/fhir.CodeableConcept'
+        type: array
+      issued:
+        type: string
+      language:
+        type: string
+      meta:
+        $ref: '#/definitions/fhir.Meta'
+      method:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      note:
+        items:
+          $ref: '#/definitions/fhir.Annotation'
+        type: array
+      partOf:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      performer:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      referenceRange:
+        items:
+          $ref: '#/definitions/fhir.ObservationReferenceRange'
+        type: array
+      specimen:
+        $ref: '#/definitions/fhir.Reference'
+      status:
+        $ref: '#/definitions/fhir.ObservationStatus'
+      subject:
+        $ref: '#/definitions/fhir.Reference'
+      text:
+        $ref: '#/definitions/fhir.Narrative'
+      valueBoolean:
+        type: boolean
+      valueCodeableConcept:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      valueDateTime:
+        type: string
+      valueInteger:
+        type: integer
+      valuePeriod:
+        $ref: '#/definitions/fhir.Period'
+      valueQuantity:
+        $ref: '#/definitions/fhir.Quantity'
+      valueRange:
+        $ref: '#/definitions/fhir.Range'
+      valueRatio:
+        $ref: '#/definitions/fhir.Ratio'
+      valueSampledData:
+        $ref: '#/definitions/fhir.SampledData'
+      valueString:
+        type: string
+      valueTime:
+        type: string
+    type: object
+  fhir.ObservationComponent:
+    properties:
+      code:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      dataAbsentReason:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      interpretation:
+        items:
+          $ref: '#/definitions/fhir.CodeableConcept'
+        type: array
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      referenceRange:
+        items:
+          $ref: '#/definitions/fhir.ObservationReferenceRange'
+        type: array
+      valueBoolean:
+        type: boolean
+      valueCodeableConcept:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      valueDateTime:
+        type: string
+      valueInteger:
+        type: integer
+      valuePeriod:
+        $ref: '#/definitions/fhir.Period'
+      valueQuantity:
+        $ref: '#/definitions/fhir.Quantity'
+      valueRange:
+        $ref: '#/definitions/fhir.Range'
+      valueRatio:
+        $ref: '#/definitions/fhir.Ratio'
+      valueSampledData:
+        $ref: '#/definitions/fhir.SampledData'
+      valueString:
+        type: string
+      valueTime:
+        type: string
+    type: object
+  fhir.ObservationReferenceRange:
+    properties:
+      age:
+        $ref: '#/definitions/fhir.Range'
+      appliesTo:
+        items:
+          $ref: '#/definitions/fhir.CodeableConcept'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      high:
+        $ref: '#/definitions/fhir.Quantity'
+      id:
+        type: string
+      low:
+        $ref: '#/definitions/fhir.Quantity'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      text:
+        type: string
+      type:
+        $ref: '#/definitions/fhir.CodeableConcept'
+    type: object
+  fhir.ObservationStatus:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    type: integer
+    x-enum-varnames:
+    - ObservationStatusRegistered
+    - ObservationStatusPreliminary
+    - ObservationStatusFinal
+    - ObservationStatusAmended
+    - ObservationStatusCorrected
+    - ObservationStatusCancelled
+    - ObservationStatusEnteredInError
+    - ObservationStatusUnknown
+  fhir.OperationOutcome:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      implicitRules:
+        type: string
+      issue:
+        items:
+          $ref: '#/definitions/fhir.OperationOutcomeIssue'
+        type: array
+      language:
+        type: string
+      meta:
+        $ref: '#/definitions/fhir.Meta'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      text:
+        $ref: '#/definitions/fhir.Narrative'
+    type: object
+  fhir.OperationOutcomeIssue:
+    properties:
+      code:
+        $ref: '#/definitions/fhir.IssueType'
+      details:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      diagnostics:
+        type: string
+      expression:
+        items:
+          type: string
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      location:
+        items:
+          type: string
+        type: array
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      severity:
+        $ref: '#/definitions/fhir.IssueSeverity'
+    type: object
+  fhir.OperationParameterUse:
+    enum:
+    - 0
+    - 1
+    type: integer
+    x-enum-varnames:
+    - OperationParameterUseIn
+    - OperationParameterUseOut
+  fhir.ParameterDefinition:
+    properties:
+      documentation:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      max:
+        type: string
+      min:
+        type: integer
+      name:
+        type: string
+      profile:
+        type: string
+      type:
+        type: string
+      use:
+        $ref: '#/definitions/fhir.OperationParameterUse'
+    type: object
+  fhir.Patient:
+    properties:
+      active:
+        type: boolean
+      address:
+        items:
+          $ref: '#/definitions/fhir.Address'
+        type: array
+      birthDate:
+        type: string
+      communication:
+        items:
+          $ref: '#/definitions/fhir.PatientCommunication'
+        type: array
+      contact:
+        items:
+          $ref: '#/definitions/fhir.PatientContact'
+        type: array
+      deceasedBoolean:
+        type: boolean
+      deceasedDateTime:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      gender:
+        $ref: '#/definitions/fhir.AdministrativeGender'
+      generalPractitioner:
+        items:
+          $ref: '#/definitions/fhir.Reference'
+        type: array
+      id:
+        type: string
+      identifier:
+        items:
+          $ref: '#/definitions/fhir.Identifier'
+        type: array
+      implicitRules:
+        type: string
+      language:
+        type: string
+      link:
+        items:
+          $ref: '#/definitions/fhir.PatientLink'
+        type: array
+      managingOrganization:
+        $ref: '#/definitions/fhir.Reference'
+      maritalStatus:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      meta:
+        $ref: '#/definitions/fhir.Meta'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      multipleBirthBoolean:
+        type: boolean
+      multipleBirthInteger:
+        type: integer
+      name:
+        items:
+          $ref: '#/definitions/fhir.HumanName'
+        type: array
+      photo:
+        items:
+          $ref: '#/definitions/fhir.Attachment'
+        type: array
+      telecom:
+        items:
+          $ref: '#/definitions/fhir.ContactPoint'
+        type: array
+      text:
+        $ref: '#/definitions/fhir.Narrative'
+    type: object
+  fhir.PatientCommunication:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      language:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      preferred:
+        type: boolean
+    type: object
+  fhir.PatientContact:
+    properties:
+      address:
+        $ref: '#/definitions/fhir.Address'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      gender:
+        $ref: '#/definitions/fhir.AdministrativeGender'
+      id:
+        type: string
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      name:
+        $ref: '#/definitions/fhir.HumanName'
+      organization:
+        $ref: '#/definitions/fhir.Reference'
+      period:
+        $ref: '#/definitions/fhir.Period'
+      relationship:
+        items:
+          $ref: '#/definitions/fhir.CodeableConcept'
+        type: array
+      telecom:
+        items:
+          $ref: '#/definitions/fhir.ContactPoint'
+        type: array
+    type: object
+  fhir.PatientLink:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      other:
+        $ref: '#/definitions/fhir.Reference'
+      type:
+        $ref: '#/definitions/fhir.LinkType'
+    type: object
+  fhir.Period:
+    properties:
+      end:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      start:
+        type: string
+    type: object
+  fhir.Quantity:
+    properties:
+      code:
+        type: string
+      comparator:
+        $ref: '#/definitions/fhir.QuantityComparator'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      system:
+        type: string
+      unit:
+        type: string
+      value:
+        type: string
+    type: object
+  fhir.QuantityComparator:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    type: integer
+    x-enum-varnames:
+    - QuantityComparatorLessThan
+    - QuantityComparatorLessOrEquals
+    - QuantityComparatorGreaterOrEquals
+    - QuantityComparatorGreaterThan
+  fhir.Range:
+    properties:
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      high:
+        $ref: '#/definitions/fhir.Quantity'
+      id:
+        type: string
+      low:
+        $ref: '#/definitions/fhir.Quantity'
+    type: object
+  fhir.Ratio:
+    properties:
+      denominator:
+        $ref: '#/definitions/fhir.Quantity'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      numerator:
+        $ref: '#/definitions/fhir.Quantity'
+    type: object
+  fhir.Reference:
+    properties:
+      display:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      identifier:
+        $ref: '#/definitions/fhir.Identifier'
+      reference:
+        type: string
+      type:
+        type: string
+    type: object
+  fhir.RelatedArtifact:
+    properties:
+      citation:
+        type: string
+      display:
+        type: string
+      document:
+        $ref: '#/definitions/fhir.Attachment'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      label:
+        type: string
+      resource:
+        type: string
+      type:
+        $ref: '#/definitions/fhir.RelatedArtifactType'
+      url:
+        type: string
+    type: object
+  fhir.RelatedArtifactType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    type: integer
+    x-enum-varnames:
+    - RelatedArtifactTypeDocumentation
+    - RelatedArtifactTypeJustification
+    - RelatedArtifactTypeCitation
+    - RelatedArtifactTypePredecessor
+    - RelatedArtifactTypeSuccessor
+    - RelatedArtifactTypeDerivedFrom
+    - RelatedArtifactTypeDependsOn
+    - RelatedArtifactTypeComposedOf
+  fhir.SampledData:
+    properties:
+      data:
+        type: string
+      dimensions:
+        type: integer
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      factor:
+        type: string
+      id:
+        type: string
+      lowerLimit:
+        type: string
+      origin:
+        $ref: '#/definitions/fhir.Quantity'
+      period:
+        type: string
+      upperLimit:
+        type: string
+    type: object
+  fhir.SearchEntryMode:
+    enum:
+    - 0
+    - 1
+    - 2
+    type: integer
+    x-enum-varnames:
+    - SearchEntryModeMatch
+    - SearchEntryModeInclude
+    - SearchEntryModeOutcome
+  fhir.Signature:
+    properties:
+      data:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      onBehalfOf:
+        $ref: '#/definitions/fhir.Reference'
+      sigFormat:
+        type: string
+      targetFormat:
+        type: string
+      type:
+        items:
+          $ref: '#/definitions/fhir.Coding'
+        type: array
+      when:
+        type: string
+      who:
+        $ref: '#/definitions/fhir.Reference'
+    type: object
+  fhir.SortDirection:
+    enum:
+    - 0
+    - 1
+    type: integer
+    x-enum-varnames:
+    - SortDirectionAscending
+    - SortDirectionDescending
+  fhir.Timing:
+    properties:
+      code:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      event:
+        items:
+          type: string
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      modifierExtension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      repeat:
+        $ref: '#/definitions/fhir.TimingRepeat'
+    type: object
+  fhir.TimingRepeat:
+    properties:
+      boundsDuration:
+        $ref: '#/definitions/fhir.Duration'
+      boundsPeriod:
+        $ref: '#/definitions/fhir.Period'
+      boundsRange:
+        $ref: '#/definitions/fhir.Range'
+      count:
+        type: integer
+      countMax:
+        type: integer
+      dayOfWeek:
+        items:
+          $ref: '#/definitions/fhir.DaysOfWeek'
+        type: array
+      duration:
+        type: string
+      durationMax:
+        type: string
+      durationUnit:
+        type: string
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      frequency:
+        type: integer
+      frequencyMax:
+        type: integer
+      id:
+        type: string
+      offset:
+        type: integer
+      period:
+        type: string
+      periodMax:
+        type: string
+      periodUnit:
+        type: string
+      timeOfDay:
+        items:
+          type: string
+        type: array
+      when:
+        items:
+          type: string
+        type: array
+    type: object
+  fhir.TriggerDefinition:
+    properties:
+      condition:
+        $ref: '#/definitions/fhir.Expression'
+      data:
+        items:
+          $ref: '#/definitions/fhir.DataRequirement'
+        type: array
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      name:
+        type: string
+      timingDate:
+        type: string
+      timingDateTime:
+        type: string
+      timingReference:
+        $ref: '#/definitions/fhir.Reference'
+      timingTiming:
+        $ref: '#/definitions/fhir.Timing'
+      type:
+        $ref: '#/definitions/fhir.TriggerType'
+    type: object
+  fhir.TriggerType:
+    enum:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    type: integer
+    x-enum-varnames:
+    - TriggerTypeNamedEvent
+    - TriggerTypePeriodic
+    - TriggerTypeDataChanged
+    - TriggerTypeDataAdded
+    - TriggerTypeDataModified
+    - TriggerTypeDataRemoved
+    - TriggerTypeDataAccessed
+    - TriggerTypeDataAccessEnded
+  fhir.UsageContext:
+    properties:
+      code:
+        $ref: '#/definitions/fhir.Coding'
+      extension:
+        items:
+          $ref: '#/definitions/fhir.Extension'
+        type: array
+      id:
+        type: string
+      valueCodeableConcept:
+        $ref: '#/definitions/fhir.CodeableConcept'
+      valueQuantity:
+        $ref: '#/definitions/fhir.Quantity'
+      valueRange:
+        $ref: '#/definitions/fhir.Range'
+      valueReference:
+        $ref: '#/definitions/fhir.Reference'
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: A FHIR R4 facade server exposing Patient and Observation resources
+  title: FHIR Facade API
+  version: "1.0"
+paths:
+  /fhir/Observation:
+    get:
+      consumes:
+      - application/json
+      description: Search for Observations with optional filters
+      parameters:
+      - description: Observation ID
+        in: query
+        name: _id
+        type: string
+      - description: Patient reference (Patient/{id})
+        in: query
+        name: patient
+        type: string
+      - description: LOINC code (85354-9 for BP, 8867-4 for HR)
+        in: query
+        name: code
+        type: string
+      - description: Observation date (YYYY-MM-DD)
+        in: query
+        name: date
+        type: string
+      - description: Number of results (default 100)
+        in: query
+        name: _count
+        type: integer
+      - description: Offset for pagination (default 0)
+        in: query
+        name: _offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/fhir.Bundle'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Search Observation resources
+      tags:
+      - Observation
+    post:
+      consumes:
+      - application/json
+      description: Create a new Observation (blood pressure or heart rate based on
+        LOINC code)
+      parameters:
+      - description: Observation resource
+        in: body
+        name: observation
+        required: true
+        schema:
+          $ref: '#/definitions/fhir.Observation'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/fhir.Observation'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Create an Observation resource
+      tags:
+      - Observation
+  /fhir/Observation/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an Observation by ID
+      parameters:
+      - description: Observation ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Delete an Observation resource
+      tags:
+      - Observation
+    get:
+      consumes:
+      - application/json
+      description: 'Get an Observation by ID (format: bp-{id} or hr-{id})'
+      parameters:
+      - description: Observation ID (bp-1 for blood pressure, hr-1 for heart rate)
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/fhir.Observation'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Read an Observation resource
+      tags:
+      - Observation
+    put:
+      consumes:
+      - application/json
+      description: Update an existing Observation by ID
+      parameters:
+      - description: Observation ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Observation resource
+        in: body
+        name: observation
+        required: true
+        schema:
+          $ref: '#/definitions/fhir.Observation'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/fhir.Observation'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Update an Observation resource
+      tags:
+      - Observation
+  /fhir/Patient:
+    get:
+      consumes:
+      - application/json
+      description: Search for Patients with optional filters
+      parameters:
+      - description: Patient ID
+        in: query
+        name: _id
+        type: integer
+      - description: Patient identifier
+        in: query
+        name: identifier
+        type: string
+      - description: Patient name (first or last)
+        in: query
+        name: name
+        type: string
+      - description: Patient gender
+        in: query
+        name: gender
+        type: string
+      - description: Patient birth date (YYYY-MM-DD)
+        in: query
+        name: birthdate
+        type: string
+      - description: Number of results (default 100)
+        in: query
+        name: _count
+        type: integer
+      - description: Offset for pagination (default 0)
+        in: query
+        name: _offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/fhir.Bundle'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Search Patient resources
+      tags:
+      - Patient
+    post:
+      consumes:
+      - application/json
+      description: Create a new Patient
+      parameters:
+      - description: Patient resource
+        in: body
+        name: patient
+        required: true
+        schema:
+          $ref: '#/definitions/fhir.Patient'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/fhir.Patient'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Create a Patient resource
+      tags:
+      - Patient
+  /fhir/Patient/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete a Patient by ID
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Delete a Patient resource
+      tags:
+      - Patient
+    get:
+      consumes:
+      - application/json
+      description: Get a Patient by ID
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/fhir.Patient'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Read a Patient resource
+      tags:
+      - Patient
+    put:
+      consumes:
+      - application/json
+      description: Update an existing Patient by ID
+      parameters:
+      - description: Patient ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Patient resource
+        in: body
+        name: patient
+        required: true
+        schema:
+          $ref: '#/definitions/fhir.Patient'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/fhir.Patient'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/fhir.OperationOutcome'
+      summary: Update a Patient resource
+      tags:
+      - Patient
+schemes:
+- http
+swagger: "2.0"
